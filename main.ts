@@ -46,7 +46,7 @@ function countEntries(dir: string): number {
     const current = stack.pop()!;
     for (const entry of readdirSync(current, { withFileTypes: true })) {
       total += 1;
-      if (entry.isDirectory) stack.push(join(current, entry.name));
+      if (entry.isDirectory()) stack.push(join(current, entry.name));
     }
   }
   return total;
